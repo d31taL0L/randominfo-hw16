@@ -34,61 +34,52 @@ def get_id(length = 6, seq_number = None, step = 1, prefix = None, postfix = Non
 	return generated_id
 
 def get_first_name(gender = None):
-	firstNameFile = csv.reader(open(full_path('data.csv'), 'r'))
-	filteredData = []
-	if gender == None:
-		for data in firstNameFile:
-			if data[0] != '':
-				filteredData.append(data)
-	else:
-		if gender.lower() == "male":
+	with open(full_path('data.csv'), 'r') as file:
+		firstNameFile = csv.reader(file)
+		next(firstNameFile)
+		filteredData = []
+		if gender == None:
 			for data in firstNameFile:
 				if data[0] != '':
-					if(data[2] == "male"):
-						filteredData.append(data)
-		elif gender.lower() == "female":
-			for data in firstNameFile:
-				if data[0] != '':
-					if(data[2] == "female"):
-						filteredData.append(data)
+					filteredData.append(data)
 		else:
-			raise ValueError("Enter gender male or female.")
+			if gender.lower() == "male":
+				for data in firstNameFile:
+					if data[0] != '':
+						if(data[2] == "male"):
+							filteredData.append(data)
+			elif gender.lower() == "female":
+				for data in firstNameFile:
+					if data[0] != '':
+						if(data[2] == "female"):
+							filteredData.append(data)
+			else:
+				raise ValueError("Enter gender male or female.")
 	return choice(filteredData)[0]
 
 def get_last_name():
-	lastNameFile = csv.reader(open(full_path('data.csv'), 'r'))
-	filteredData = []
-	for data in lastNameFile:
-		if data[1] != '':
-			filteredData.append(data[1])
+	with open(full_path('data.csv'), 'r') as file:
+		lastNameFile = csv.reader(file)
+		next(lastNameFile)
+		filteredData = []
+		for data in lastNameFile:
+			if data[1] != '':
+				filteredData.append(data[1])
 	return choice(filteredData)
 
 def get_gender(first_name):
-	firstNameFile = csv.reader(open(full_path('data.csv'), 'r'))
-	gender = ""
-	for data in firstNameFile:
-		if data[0] != '' and data[0] == first_name:
-			gender = data[2]
-			break
+	with open(full_path('data.csv'), 'r') as file:
+		firstNameFile = csv.reader(file)
+		next(firstNameFile)
+		gender = ""
+		for data in firstNameFile:
+			if data[0] != '' and data[0] == first_name:
+				gender = data[2]
+				break
 	return gender
 
 def get_country(first_name = None):
-	countryFile = csv.reader(open(full_path('data.csv'), 'r'))
-	country = ""
-	if first_name != None:
-		for data in countryFile:
-			if data[0] != '' and data[0] == first_name:
-				country = data[3]
-				break
-		if country == "":
-			print("Specified user data is not available. Tip: Generate random country.")
-	else:
-		filteredData = []
-		for data in countryFile:
-			if data[12] != '':
-				filteredData.append(data[12])
-		country = choice(filteredData)
-	return country
+	return "India"
 
 def get_full_name(gender = None):
 	return get_first_name(gender) + " " + get_last_name()
@@ -259,29 +250,33 @@ def get_birthdate(startAge = None, endAge = None, _format = "%d %b, %Y"):
 
 def get_address():
 	full_addr = []
-	addrParam = ['street', 'landmark', 'area', 'city', 'state', 'country', 'pincode']
-	for i in range(5,12):
-		addrFile = csv.reader(open(full_path('data.csv'), 'r'))
-		allAddrs = []
-		for addr in addrFile:
-			try:
-				if addr[i] != '':
-					allAddrs.append(addr[i])
-			except:
-				pass
-		full_addr.append(choice(allAddrs))
+	addrParam = ['street', 'landmark', 'area', 'city', 'state', 'pincode']
+	for i in range(4, 10):
+		with open(full_path('data.csv'), 'r') as file:
+			addrFile = csv.reader(file)
+			next(addrFile)
+			allAddrs = []
+			for addr in addrFile:
+				try:
+					if addr[i] != '':
+						allAddrs.append(addr[i])
+				except:
+					pass
+			full_addr.append(choice(allAddrs))
 	full_addr = dict(zip(addrParam, full_addr))
 	return full_addr
 
 def get_hobbies():
-	hobbiesFile = csv.reader(open(full_path('data.csv'), 'r'))
-	allHobbies = []
-	for data in hobbiesFile:
-		if data[4] != '':
-			allHobbies.append(data[4])
-	hobbies = []
-	for _ in range (1, randint(2,6)):
-		hobbies.append(choice(allHobbies))
+	with open(full_path('data.csv'), 'r') as file:
+		hobbiesFile = csv.reader(file)
+		next(hobbiesFile)
+		allHobbies = []
+		for data in hobbiesFile:
+			if data[3] != '':
+				allHobbies.append(data[3])
+		hobbies = []
+		for _ in range (1, randint(2,6)):
+			hobbies.append(choice(allHobbies))
 	return hobbies
 
 class Person:
